@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Nova Store",
+    "category": "E-Commerce · Laravel / Bagisto",
+    "description": "A modern online shopping experience built to bring products and customers together.",
+    "preview": "https://nova-store-import-production.up.railway.app",
+    "source": "https://github.com/hazomi204-star/nova-store-import",
+    "accent": "#00F0FF",
+    "symbol": "SHOP"
+  },
+  {
+    "title": "Adawat",
+    "category": "Web Tools · Browser-first",
+    "description": "A collection of practical online tools for images, PDFs, text, numbers and everyday tasks.",
+    "preview": "https://hazomi204-star.github.io/adawat.app/",
+    "source": "https://github.com/hazomi204-star/adawat.app",
+    "accent": "#A476FF",
+    "symbol": "TOOLS"
+  },
+  {
+    "title": "Nova Cut",
+    "category": "Video Editor · Web App",
+    "description": "A free in-browser video editor with a timeline, effects and watermark-free export.",
+    "preview": "https://hazomi204-star.github.io/nova-cut/",
+    "source": "https://github.com/hazomi204-star/nova-cut",
+    "accent": "#FFB86B",
+    "symbol": "CUT"
+  }
+]
