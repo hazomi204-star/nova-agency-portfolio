@@ -1,11 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
-
 import react from "@astrojs/react";
 
-// https://astro.build/config
+// GitHub Pages hosts this project under /nova-agency-portfolio/
 export default defineConfig({
+  site: "https://hazomi204-star.github.io",
+  base: "/nova-agency-portfolio",
   integrations: [tailwind(), react()],
   vite: {
     resolve: {
