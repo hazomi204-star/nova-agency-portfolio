@@ -39,7 +39,10 @@ form?.addEventListener("submit", async (event) => {
   button.textContent = "جارٍ إرسال الرسالة…";
   if (status) status.textContent = "";
   try {
-    const emailjs = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm");
+    const sdk = document.createElement("script");
+    sdk.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+    await new Promise<void>((resolve, reject) => { sdk.onload = () => resolve(); sdk.onerror = () => reject(new Error("EmailJS SDK failed")); document.head.appendChild(sdk); });
+    const emailjs = (window as any).emailjs;
     await emailjs.sendForm(service, template, form, { publicKey });
     form.reset();
     if (status) status.textContent = "تم إرسال رسالتك بنجاح! شكرًا لتواصلك مع NOVA.";
