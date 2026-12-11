@@ -1,133 +1,39 @@
 ---
-interface Props {
-  title: string;
-}
-
+import SideNav from "@/components/SideNav.astro";
+interface Props { title: string; }
 const { title } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
-
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <title>{title} | NOVA Digital Studio</title>
-    <meta
-      name="description"
-      content="NOVA is an independent digital studio creating modern web products, creative tools, and digital experiences."
-    />
+    <meta name="description" content="NOVA استوديو رقمي يصمم ويطور مواقع ومنتجات وتجارب رقمية حديثة." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="BQL0xmBTowyzgOX_yjnF2JFguboWl43SGBp-5Sh0wQ0" />
     <link rel="icon" type="image/svg+xml" href={`${base}nova-mark.svg`} />
     <link rel="canonical" href="https://hazomi204-star.github.io/nova-agency-portfolio/" />
-
-    <link
-      rel="preload"
-      href={`${base}fonts/montserrat-latin-wght-normal.woff2`}
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-
-    <meta
-      property="og:title"
-      content="NOVA | Digital Studio"
-    />
-    <meta
-      property="og:description"
-      content="NOVA digital studio portfolio featuring web products, creative tools, and modern commerce."
-    />
-    <meta
-      property="og:image"
-      content="https://hazomi204-star.github.io/nova-agency-portfolio/og.image.png"
-    />
+    <link rel="preload" href={`${base}fonts/montserrat-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta property="og:title" content="NOVA | Digital Studio" />
+    <meta property="og:description" content="NOVA digital studio portfolio featuring web products, creative tools, and modern commerce." />
+    <meta property="og:image" content="https://hazomi204-star.github.io/nova-agency-portfolio/og.image.png" />
     <meta property="og:url" content="https://hazomi204-star.github.io/nova-agency-portfolio" />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:site_name"
-      content="NOVA Digital Studio"
-    />
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "NOVA Digital Studio",
-        "alternateName": "NOVA",
-        "url": "https://hazomi204-star.github.io/nova-agency-portfolio",
-        "image": "https://hazomi204-star.github.io/nova-agency-portfolio/og.image.png",
-        "sameAs": [
-          "https://github.com/hazomi204-star",
-          "https://linkedin.com"
-        ],
-        
-        "description": "NOVA creates modern web products, creative tools, and digital experiences."
-      }
-    </script>
+    <meta property="og:site_name" content="NOVA Digital Studio" />
   </head>
-  <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+  <body class="bg-[--background]">
+    <SideNav />
     <slot />
   </body>
 </html>
-
 <style is:global>
-  @font-face {
-    font-family: "Montserrat Variable";
-    src: url("/nova-agency-portfolio/fonts/montserrat-latin-wght-normal.woff2")
-      format("woff2-variations");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  :root {
-    --background: #101010;
-    --sec: #00F0FF;
-    --white: #dfdfdf;
-    --white-icon: #f3f3f398;
-    --white-icon-tr: #f3f3f310;
-  }
-
-  * {
-    font-family:
-      "Montserrat Variable",
-      -apple-system,
-      system-ui,
-      sans-serif;
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-  }
-
-  *::selection {
-    background-color: var(--sec);
-    color: var(--background);
-  }
-
-  /* Scrollbar styles */
-
-  ::-webkit-scrollbar {
-    width: 15px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--container);
-    border-radius: 30px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--background);
-    border-radius: 10px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--pink);
-  }
-
-  /* Scrollbar styles for Firefox */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) var(--container);
-  }
+@font-face{font-family:"Montserrat Variable";src:url("/nova-agency-portfolio/fonts/montserrat-latin-wght-normal.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--background:#101010;--sec:#00F0FF;--white:#dfdfdf;--white-icon:#f3f3f398;--white-icon-tr:#f3f3f310}
+*{font-family:"Montserrat Variable",-apple-system,system-ui,sans-serif;box-sizing:border-box;padding:0;margin:0}
+*::selection{background-color:var(--sec);color:var(--background)}
+html{background:#101010;scroll-behavior:smooth}
+body{background:#101010;color:#dfdfdf;min-height:100vh}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0c0d0f}::-webkit-scrollbar-thumb{background:#303236;border-radius:10px}::-webkit-scrollbar-thumb:hover{background:#00F0FF}
+*{scrollbar-width:thin;scrollbar-color:#303236 #0c0d0f}
 </style>
