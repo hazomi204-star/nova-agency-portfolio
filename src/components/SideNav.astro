@@ -1,0 +1,37 @@
+---
+const base = import.meta.env.BASE_URL;
+const links = [
+  { label: "الرئيسية", en: "Home", href: base, icon: "⌂" },
+  { label: "المشاريع", en: "Projects", href: `${base}projects/`, icon: "▣" },
+  { label: "من نحن", en: "About", href: `${base}about/`, icon: "✦" },
+  { label: "الخدمات", en: "Services", href: `${base}services/`, icon: "◇" },
+  { label: "آلية العمل", en: "Process", href: `${base}process/`, icon: "↗" },
+  { label: "تواصل معنا", en: "Contact", href: `${base}contact/`, icon: "✉" },
+];
+---
+<aside class="side-nav">
+  <a class="brand" href={base} aria-label="NOVA Home">
+    <img src={`${base}nova-mark.svg`} alt="NOVA logo" />
+    <span><strong>NOVA</strong><small>Digital Studio</small></span>
+  </a>
+  <div class="nav-label">استكشف NOVA <span>EXPLORE</span></div>
+  <nav aria-label="Main navigation">
+    {links.map((link) => <a href={link.href} class="nav-link" data-path={link.href}><span class="nav-icon">{link.icon}</span><span>{link.label}</span><small>{link.en}</small></a>)}
+  </nav>
+  <div class="nav-bottom"><span class="online-dot"></span> Digital ideas. Real products.<p>© NOVA Studio</p></div>
+</aside>
+<script>
+  const current = window.location.pathname.replace(/\/$/, "") || "/";
+  document.querySelectorAll(".nav-link").forEach((item) => {
+    const link = item as HTMLAnchorElement;
+    const target = new URL(link.href).pathname.replace(/\/$/, "") || "/";
+    if (current === target) link.classList.add("active");
+  });
+</script>
+<style>
+.side-nav{position:fixed;z-index:50;inset:0 auto 0 0;width:245px;padding:28px 20px;background:#0c0d0f;border-right:1px solid #ffffff12;display:flex;flex-direction:column;color:#e8e8e8}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 34px;text-decoration:none;color:white}.brand img{width:48px;height:48px}.brand strong{display:block;font-size:22px;letter-spacing:.22em}.brand small{display:block;color:#00f0ff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+.nav-label{font-size:11px;color:#777;letter-spacing:.1em;margin:0 10px 14px}.nav-label span{float:right;color:#00f0ff;font-size:9px;letter-spacing:.18em}
+.side-nav nav{display:grid;gap:7px}.nav-link{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:13px 12px;border:1px solid transparent;border-radius:12px;text-decoration:none;color:#999;font-size:13px;transition:.2s}.nav-link small{font-size:9px;color:#555;letter-spacing:.08em}.nav-icon{color:#00f0ff;font-size:19px;text-align:center}.nav-link:hover,.nav-link.active{background:#00f0ff0d;border-color:#00f0ff22;color:white}.nav-link.active small{color:#00f0ff}.nav-bottom{margin-top:auto;color:#777;font-size:10px;padding:18px 10px;border-top:1px solid #ffffff10}.nav-bottom p{margin-top:10px}.online-dot{display:inline-block;width:6px;height:6px;background:#00f0ff;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #00f0ff}
+@media(max-width:800px){.side-nav{inset:auto 0 0;width:100%;height:72px;padding:7px 8px;background:#090a0bf2;backdrop-filter:blur(18px);border:0;border-top:1px solid #ffffff15}.brand,.nav-label,.nav-bottom{display:none}.side-nav nav{display:flex;justify-content:space-around;gap:0}.nav-link{display:flex;flex-direction:column;gap:3px;padding:7px 4px;min-width:0;font-size:10px;border-radius:8px}.nav-link small{display:none}.nav-icon{font-size:18px}}
+</style>
