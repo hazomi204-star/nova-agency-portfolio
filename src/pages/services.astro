@@ -1,0 +1,16 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const base = import.meta.env.BASE_URL;
+const services = [
+["01","تصميم وتطوير المواقع","مواقع تعريفية وصفحات هبوط سريعة، متجاوبة، ومصممة بهوية مميزة."],
+["02","متاجر إلكترونية","تجارب تسوق متكاملة، تنظيم المنتجات، واجهات سلسة وتجهيز قابل للتوسع."],
+["03","أدوات وتطبيقات ويب","أدوات رقمية تفاعلية تحل مشكلات فعلية وتعمل مباشرة من المتصفح."],
+["04","تطوير واجهات وتجارب","واجهات حديثة، أنظمة تصميم، تحسين تجربة المستخدم وأداء الويب."]
+];
+---
+<Layout title="Services">
+<main class="page-shell"><div class="page-top"><span class="eyebrow">WHAT WE DO / 02</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div><section class="hero"><p class="eyebrow">Digital craft, built with purpose</p><h1>خدمات رقمية<br/><em>من الفكرة إلى الإطلاق.</em></h1><p class="lead">حلول تقنية وإبداعية تناسب احتياجك، مع اهتمام بالتفاصيل والأداء وتجربة المستخدم.</p></section><section class="service-list">{services.map(([n,title,desc])=><article><span>{n}</span><div><h2>{title}</h2><p>{desc}</p></div><b>↗</b></article>)}</section><div class="bottom-call"><h2>ما الخدمة التي يحتاجها مشروعك؟</h2><a class="cta" href={`${base}contact/`}>أرسل تفاصيلك ↗</a></div></main>
+</Layout>
+<style>
+.page-shell{margin-left:245px;padding:36px clamp(24px,6vw,100px) 100px;color:#eee;min-height:100vh}.page-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;padding-bottom:20px}.page-top img{width:36px}.eyebrow{font-size:11px;letter-spacing:.2em;color:#00f0ff;text-transform:uppercase}.hero{padding:90px 0 65px;max-width:850px}.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.1;margin:24px 0;font-weight:600}.hero h1 em{font-style:normal;color:#00f0ff}.lead{max-width:680px;line-height:2;color:#aaa;font-size:18px}.service-list{border-top:1px solid #ffffff16}.service-list article{display:grid;grid-template-columns:60px 1fr 40px;align-items:center;gap:22px;padding:30px 18px;border-bottom:1px solid #ffffff16}.service-list article>span,.service-list b{color:#00f0ff}.service-list h2{font-size:25px;margin-bottom:10px}.service-list p{color:#999;line-height:1.7}.bottom-call{margin-top:65px;padding:36px;border:1px solid #00f0ff30;border-radius:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.bottom-call h2{font-size:clamp(22px,3vw,36px)}.cta{display:inline-flex;gap:18px;align-items:center;background:#00f0ff;color:#080a0a;border-radius:40px;padding:15px 24px;text-decoration:none;font-weight:600}@media(max-width:800px){.page-shell{margin-left:0;padding:25px 20px 100px}.hero{padding:60px 0}.service-list article{grid-template-columns:35px 1fr 20px;padding:25px 4px}.service-list h2{font-size:20px}.bottom-call{flex-direction:column;align-items:flex-start}}
+</style>
