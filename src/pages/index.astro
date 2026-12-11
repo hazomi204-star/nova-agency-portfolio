@@ -1,16 +1,14 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Nav from "@/components/nav.astro";
 import Home from "@/components/home.astro";
 import Projects from "@/components/projects.astro";
-import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
 ---
-
 <Layout title="NOVA">
-  <Nav />
-  <Home />
-  <Projects />
-  <Contact />
-  <Footer />
+  <main class="main-shell">
+    <Home />
+    <Projects />
+    <Footer />
+  </main>
 </Layout>
+<style>.main-shell{margin-left:245px;padding:0 clamp(24px,6vw,100px) 100px}@media(max-width:800px){.main-shell{margin-left:0;padding:0 20px 100px}}</style>
