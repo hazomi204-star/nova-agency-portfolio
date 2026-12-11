@@ -8,7 +8,14 @@ import SkillsList from "../React/SkillsList.tsx";
 <section class="text-[var(--white)] mt-12 md:mt-0" id="home">
   <div class="max-w-5xl mx-auto space-y-8 md:py-36 pb-14">
     <div class="text-left space-y-4">
-      <div class="flex items-center gap-4 mb-8"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NOVA emblem" class="w-16 h-16 rounded-2xl shrink-0"><defs><linearGradient id="novaGradient" x1="15" y1="15" x2="110" y2="110"><stop stop-color="#fff"/><stop offset="1" stop-color="#00F0FF"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="#0A0A0A"/><path d="M28 92V36h14l44 40V36h14v56H86L42 52v40H28Z" fill="url(#novaGradient)"/><path d="M99 20l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#00F0FF"/></svg><div><p class="text-xl font-semibold tracking-[0.28em]">NOVA</p><p class="text-xs tracking-[0.2em] uppercase text-[var(--white-icon)]">Digital studio</p></div></div>
+      <div class="flex items-center gap-5 mb-8">
+        <img src={`${base}nova-mark.svg`} alt="NOVA Digital Studio logo" class="w-[76px] h-[76px] rounded-2xl object-contain shrink-0" />
+        <div class="flex flex-col">
+          <p class="text-3xl md:text-4xl font-bold tracking-[0.24em] text-white leading-none">NOVA</p>
+          <p class="text-[11px] md:text-xs tracking-[0.3em] uppercase text-[#00F0FF] mt-2">Digital Studio <span class="text-white/30">/</span> Creative Technology</p>
+          <span class="w-16 h-[2px] bg-[#00F0FF] mt-3 shadow-[0_0_12px_#00F0FF]"></span>
+        </div>
+      </div></div>
       <p class="text-md md:text-lg text-[var(--white-icon)] shiny-white">
         Independent digital studio
       </p>
