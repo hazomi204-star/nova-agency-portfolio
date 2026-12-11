@@ -55,3 +55,15 @@ Astro is configured for static output. Deploy the built `dist/` directory to a s
 ## Credits and license
 
 The original Dark Minimal template is licensed under the MIT License. Its upstream project: https://github.com/Gothsec/dark-minimal
+
+
+## NOVA contact form (EmailJS)
+
+The contact page uses EmailJS so the recipient address is configured privately in the EmailJS dashboard and is not embedded in the public site. To enable sending:
+
+1. Create an EmailJS account and connect the inbox you want to receive messages at.
+2. Create an email template with `from_name`, `reply_to`, `subject`, and `message` variables. Set the recipient in the dashboard/template settings (not in frontend code).
+3. Add these GitHub Actions repository secrets under Settings → Secrets and variables → Actions: `PUBLIC_EMAILJS_SERVICE_ID`, `PUBLIC_EMAILJS_TEMPLATE_ID`, and `PUBLIC_EMAILJS_PUBLIC_KEY`.
+4. Re-run the Deploy Astro site to GitHub Pages workflow.
+
+Until those settings are added, the contact form will display a setup message and will not claim a message was sent.
