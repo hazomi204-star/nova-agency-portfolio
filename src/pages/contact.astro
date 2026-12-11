@@ -1,0 +1,56 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const base = import.meta.env.BASE_URL;
+const emailJsService = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || "";
+const emailJsTemplate = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || "";
+const emailJsKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || "";
+---
+<Layout title="Contact NOVA">
+<main class="page-shell">
+  <div class="page-top"><span class="eyebrow">LET'S TALK / 05</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div>
+  <section class="hero"><p class="eyebrow">Your next idea starts here</p><h1>خلّينا نبدأ<br/><em>بفكرتك القادمة.</em></h1><p class="lead">اكتب لنا تفاصيل مشروعك أو سؤالك، وسنصلك عبر البريد. عنوان البريد الخاص بنا لا يظهر في الصفحة.</p></section>
+  <section class="contact-card">
+    <form id="nova-contact-form" data-service={emailJsService} data-template={emailJsTemplate} data-public-key={emailJsKey}>
+      <label>الاسم<input name="from_name" required minlength="2" placeholder="اسمك أو اسم شركتك" /></label>
+      <label>بريدك الإلكتروني<input name="reply_to" type="email" required placeholder="name@example.com" /></label>
+      <label>موضوع الرسالة<input name="subject" required placeholder="ما الذي تريد تنفيذه؟" /></label>
+      <label>تفاصيل الرسالة<textarea name="message" required minlength="10" rows="6" placeholder="اكتب تفاصيل فكرتك أو استفسارك هنا..."></textarea></label>
+      <button type="submit" id="send-btn">إرسال الرسالة <span>↗</span></button>
+      <p id="form-status" role="status" aria-live="polite">نموذج آمن — لا نعرض بريد NOVA على الموقع.</p>
+    </form>
+    <div class="contact-aside"><img src={`${base}nova-mark.svg`} alt="NOVA mark"/><p>Project inquiries</p><h2>Let's create<br/>something useful.</h2><span>DESIGN · DEVELOPMENT · DIGITAL PRODUCTS</span></div>
+  </section>
+</main>
+</Layout>
+<script>
+const form = document.querySelector("#nova-contact-form") as HTMLFormElement;
+const status = document.querySelector("#form-status");
+const button = document.querySelector("#send-btn") as HTMLButtonElement;
+form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const service = form.dataset.service;
+  const template = form.dataset.template;
+  const publicKey = form.dataset.publicKey;
+  if (!service || !template || !publicKey) {
+    if (status) status.textContent = "النموذج جاهز، لكن لم يتم ربط خدمة البريد بعد. أضف إعدادات EmailJS إلى GitHub Actions لتفعيل الإرسال.";
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "جارٍ إرسال الرسالة…";
+  if (status) status.textContent = "";
+  try {
+    const emailjs = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm");
+    await emailjs.sendForm(service, template, form, { publicKey });
+    form.reset();
+    if (status) status.textContent = "تم إرسال رسالتك بنجاح! شكرًا لتواصلك مع NOVA.";
+  } catch (error) {
+    if (status) status.textContent = "تعذّر الإرسال الآن. تحقق من إعدادات خدمة البريد وحاول مجددًا.";
+  } finally {
+    button.disabled = false;
+    button.innerHTML = "إرسال الرسالة <span>↗</span>";
+  }
+});
+</script>
+<style>
+.page-shell{margin-left:245px;padding:36px clamp(24px,6vw,100px) 100px;color:#eee;min-height:100vh}.page-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;padding-bottom:20px}.page-top img{width:36px}.eyebrow{font-size:11px;letter-spacing:.2em;color:#00f0ff;text-transform:uppercase}.hero{padding:80px 0 55px;max-width:850px}.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.1;margin:24px 0;font-weight:600}.hero h1 em{font-style:normal;color:#00f0ff}.lead{max-width:680px;line-height:2;color:#aaa;font-size:18px}.contact-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);border:1px solid #ffffff15;border-radius:24px;overflow:hidden;background:#141518}form{padding:32px;display:grid;gap:20px}label{display:grid;gap:9px;font-size:13px;color:#bbb}input,textarea{width:100%;background:#0c0d0f;border:1px solid #ffffff18;border-radius:12px;padding:14px;color:#eee;outline:none;font:inherit;font-size:14px}input:focus,textarea:focus{border-color:#00f0ff80}textarea{resize:vertical}button{border:0;border-radius:40px;background:#00f0ff;color:#080a0a;padding:15px 22px;font:inherit;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}button:disabled{opacity:.6;cursor:wait}#form-status{color:#888;font-size:12px;line-height:1.7}.contact-aside{padding:35px;background:linear-gradient(145deg,#071b1d,#111315 65%);display:flex;flex-direction:column;justify-content:center}.contact-aside img{width:64px;margin-bottom:35px}.contact-aside p{color:#00f0ff;font-size:12px;letter-spacing:.15em}.contact-aside h2{font-size:34px;line-height:1.2;margin:16px 0 28px}.contact-aside span{font-size:9px;letter-spacing:.15em;color:#666;line-height:1.8}@media(max-width:800px){.page-shell{margin-left:0;padding:25px 20px 100px}.hero{padding:60px 0 40px}.contact-card{grid-template-columns:1fr}.contact-aside{display:none}form{padding:22px}}
+</style>
