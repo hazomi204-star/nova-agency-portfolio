@@ -1,0 +1,15 @@
+---
+import Layout from "@/layouts/Layout.astro";
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="About NOVA">
+<main class="page-shell">
+  <div class="page-top"><span class="eyebrow">ABOUT THE STUDIO / 01</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div>
+  <section class="hero"><p class="eyebrow">Independent digital studio</p><h1>نحوّل الأفكار<br/><em>إلى تجارب رقمية.</em></h1><p class="lead">NOVA استوديو رقمي مستقل يجمع التصميم والتقنية لصناعة مواقع ومنتجات رقمية واضحة، سريعة، ومبنية لتترك أثرًا.</p><a class="cta" href={`${base}contact/`}>ابدأ مشروعك <span>↗</span></a></section>
+  <section class="panel-grid"><article class="panel"><span class="number">01</span><h2>فكرة واضحة</h2><p>نبدأ بفهم الهدف والجمهور، ثم نرسم تجربة بسيطة ومدروسة بدل التعقيد غير الضروري.</p></article><article class="panel"><span class="number">02</span><h2>تنفيذ متقن</h2><p>نحوّل التصوّر إلى واجهة عملية، متجاوبة، ومهيأة للأداء على مختلف الأجهزة.</p></article><article class="panel"><span class="number">03</span><h2>منتج قابل للنمو</h2><p>نبني حلولًا يمكن تطويرها وتوسيعها مع تغيّر احتياجات المشروع.</p></article></section>
+  <section class="bottom-call"><h2>عندك فكرة تستحق التنفيذ؟</h2><a class="cta" href={`${base}contact/`}>تواصل مع NOVA ↗</a></section>
+</main>
+</Layout>
+<style>
+.page-shell{margin-left:245px;padding:36px clamp(24px,6vw,100px) 100px;color:#eee;min-height:100vh}.page-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;padding-bottom:20px}.page-top img{width:36px}.eyebrow{font-size:11px;letter-spacing:.2em;color:#00f0ff;text-transform:uppercase}.hero{padding:100px 0 80px;max-width:850px}.hero h1{font-size:clamp(42px,7vw,88px);line-height:1.1;margin:24px 0;font-weight:600}.hero h1 em{font-style:normal;color:#00f0ff}.lead{max-width:680px;line-height:2;color:#aaa;font-size:18px}.cta{display:inline-flex;gap:18px;align-items:center;margin-top:30px;background:#00f0ff;color:#080a0a;border-radius:40px;padding:15px 24px;text-decoration:none;font-weight:600}.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.panel{background:#141518;border:1px solid #ffffff12;border-radius:22px;padding:28px}.number{color:#00f0ff;font-size:12px}.panel h2{margin:22px 0 12px;font-size:23px}.panel p{color:#999;line-height:1.8;font-size:14px}.bottom-call{margin-top:70px;padding:36px;border:1px solid #00f0ff30;border-radius:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.bottom-call h2{font-size:clamp(22px,3vw,36px)}@media(max-width:800px){.page-shell{margin-left:0;padding:25px 20px 100px}.hero{padding:65px 0 50px}.panel-grid{grid-template-columns:1fr}.bottom-call{align-items:flex-start;flex-direction:column}}
+</style>
