@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Projects from "@/components/projects.astro";
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Projects">
+<main class="page-shell"><div class="page-top"><span class="eyebrow">SELECTED WORK / 04</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div><Projects /><section class="more"><p>كل مشروع جديد يُضاف إلى معرض NOVA من ملف بيانات واحد، مع الحفاظ على نفس تصميم البطاقات.</p><a href={`${base}contact/`}>هل لديك مشروع؟ تواصل معنا ↗</a></section></main>
+</Layout>
+<style>.page-shell{margin-left:245px;padding:36px clamp(24px,6vw,100px) 100px;color:#eee;min-height:100vh}.page-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;padding-bottom:20px}.page-top img{width:36px}.more{border-top:1px solid #ffffff15;padding:28px 0;color:#999;line-height:1.8}.more a{display:inline-block;color:#00f0ff;margin-top:15px}@media(max-width:800px){.page-shell{margin-left:0;padding:25px 20px 100px}}</style>
