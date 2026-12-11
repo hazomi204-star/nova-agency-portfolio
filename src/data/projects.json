@@ -7,7 +7,7 @@
     "source": "https://github.com/hazomi204-star/nova-store-import",
     "accent": "#00F0FF",
     "symbol": "SHOP",
-    "image": "projects/nova-store.svg"
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fnova-store-import-production.up.railway.app?w=1200"
   },
   {
     "title": "Adawat",
@@ -17,7 +17,7 @@
     "source": "https://github.com/hazomi204-star/adawat.app",
     "accent": "#A476FF",
     "symbol": "TOOLS",
-    "image": "projects/adawat.svg"
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fhazomi204-star.github.io%2Fadawat.app%2F?w=1200"
   },
   {
     "title": "Nova Cut",
@@ -27,6 +27,6 @@
     "source": "https://github.com/hazomi204-star/nova-cut",
     "accent": "#FFB86B",
     "symbol": "CUT",
-    "image": "projects/nova-cut.svg"
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fhazomi204-star.github.io%2Fnova-cut%2F?w=1200"
   }
 ]
