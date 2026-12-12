@@ -1,14 +1,13 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Page not found" description="هذه الصفحة غير موجودة. عُد إلى معرض NOVA أو استكشف صفحاتنا.">
-<main class="notfound">
-  <img src="/nova-agency-portfolio/nova-mark.svg" alt="NOVA logo" />
-  <p>404 / PAGE NOT FOUND</p>
-  <h1>الصفحة غير موجودة.</h1>
-  <p class="muted">قد يكون الرابط تغيّر أو الصفحة نُقلت. استخدم التنقّل للوصول إلى القسم المطلوب.</p>
-  <a href="/nova-agency-portfolio/">العودة إلى NOVA ↗</a>
+<main class="ml-0 md:ml-[245px] min-h-[75vh] flex flex-col items-center justify-center gap-5 text-center px-8 pb-24 text-white">
+  <img src={`${base}nova-mark.svg`} alt="NOVA logo" class="w-[75px] h-[75px]" />
+  <p class="text-[11px] tracking-[.2em] text-[#00F0FF]">404 / PAGE NOT FOUND</p>
+  <h1 class="text-4xl md:text-7xl font-semibold">الصفحة غير موجودة.</h1>
+  <p class="text-[#999] max-w-xl leading-8">قد يكون الرابط تغيّر أو الصفحة نُقلت. استخدم التنقّل للوصول إلى القسم المطلوب.</p>
+  <a href={base} class="bg-[#00F0FF] text-[#080a0a] rounded-full px-6 py-4 font-semibold">العودة إلى NOVA ↗</a>
 </main>
-<style>
-.notfound{margin-left:245px;min-height:75vh;display:grid;justify-items:center;align-content:center;gap:20px;text-align:center;padding:35px;color:#eee}.notfound img{width:75px}.notfound>p:first-of-type{color:#00f0ff;font-size:11px;letter-spacing:.2em}.notfound h1{font-size:clamp(35px,6vw,70px)}.muted{color:#999;max-width:520px;line-height:1.8}.notfound a{background:#00f0ff;color:#080a0a;border-radius:30px;padding:14px 22px;text-decoration:none;font-weight:600}@media(max-width:800px){.notfound{margin-left:0;padding-bottom:100px}}
-</style>
+</Layout>
