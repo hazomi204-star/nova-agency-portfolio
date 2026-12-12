@@ -3,7 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 const base = import.meta.env.BASE_URL;
 const steps = [["01","نستمع","نحدد هدف المشروع، الجمهور، الأولويات والنتيجة المطلوبة."],["02","نخطط","نضع هيكل الصفحات وتدفق المستخدم ونختار اتجاه التصميم."],["03","نصمم ونطور","نبني واجهة متناسقة وننفذ الوظائف الأساسية ونتحقق من التجاوب."],["04","نختبر ونطلق","نراجع التفاصيل، نختبر الروابط والأداء، ثم نجهز المشروع للنشر."]];
 ---
-<Layout title="Our Process">
+<Layout title="Our Process" description="خطوات العمل في NOVA من فهم الفكرة والتخطيط إلى التصميم والتطوير والاختبار والإطلاق.">
 <main class="page-shell"><div class="page-top"><span class="eyebrow">HOW WE WORK / 03</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div><section class="hero"><p class="eyebrow">Clear steps. Thoughtful delivery.</p><h1>رحلة مشروعك<br/><em>بخطوات واضحة.</em></h1><p class="lead">نؤمن أن العمل الجيد يبدأ بتواصل واضح وينتهي بمنتج عملي. هذه هي المراحل التي نتبعها لتحويل فكرتك إلى تجربة رقمية.</p></section><section class="steps">{steps.map(([n,title,desc])=><article><span>{n}</span><div><h2>{title}</h2><p>{desc}</p></div></article>)}</section><div class="bottom-call"><h2>جاهز للخطوة الأولى؟</h2><a class="cta" href={`${base}contact/`}>ابدأ المحادثة ↗</a></div></main>
 </Layout>
 <style>
