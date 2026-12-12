@@ -1,32 +1,7 @@
 [
-  {
-    "title": "Nova Store",
-    "category": "E-Commerce · Laravel / Bagisto",
-    "description": "A modern online shopping experience built to bring products and customers together.",
-    "preview": "https://nova-store-import-production.up.railway.app",
-    "source": "https://github.com/hazomi204-star/nova-store-import",
-    "accent": "#00F0FF",
-    "symbol": "SHOP",
-    "image": "projects/nova-store.svg"
-  },
-  {
-    "title": "Adawat",
-    "category": "Web Tools · Browser-first",
-    "description": "A collection of practical online tools for images, PDFs, text, numbers and everyday tasks.",
-    "preview": "https://hazomi204-star.github.io/adawat.app/",
-    "source": "https://github.com/hazomi204-star/adawat.app",
-    "accent": "#A476FF",
-    "symbol": "TOOLS",
-    "image": "projects/adawat.svg"
-  },
-  {
-    "title": "Nova Cut",
-    "category": "Video Editor · Web App",
-    "description": "A free in-browser video editor with a timeline, effects and watermark-free export.",
-    "preview": "https://hazomi204-star.github.io/nova-cut/",
-    "source": "https://github.com/hazomi204-star/nova-cut",
-    "accent": "#FFB86B",
-    "symbol": "CUT",
-    "image": "projects/nova-cut.svg"
-  }
+  {"title":"Nova Store","category":"E-Commerce · Laravel / Bagisto","description":"A modern online shopping experience with a store catalog, cart, checkout flow and powerful admin foundation.","preview":"https://nova-store-import-production.up.railway.app","source":"https://github.com/hazomi204-star/nova-store-import","accent":"#00F0FF","symbol":"SHOP","image":"projects/nova-store.svg"},
+  {"title":"Adawat","category":"Web Tools · Browser-first","description":"A collection of practical online tools for images, PDFs, text, numbers and everyday tasks.","preview":"https://hazomi204-star.github.io/adawat.app/","source":"https://github.com/hazomi204-star/adawat.app","accent":"#A476FF","symbol":"TOOLS","image":"projects/adawat.svg"},
+  {"title":"Nova Cut","category":"Video Editor · Web App","description":"A browser-based video editing workspace for importing media, arranging clips, adding text and audio, and exporting video locally.","preview":"https://hazomi204-star.github.io/nova-cut/","source":"https://github.com/hazomi204-star/nova-cut","accent":"#FFB86B","symbol":"CUT","image":"projects/nova-cut.svg"},
+  {"title":"Nova Chef","category":"Browser Utilities · CyberChef fork","description":"A browser-based data workbench for encoding, decoding, transforming, parsing and chaining operations on text and files.","preview":"https://github.com/hazomi204-star/my-tools","source":"https://github.com/hazomi204-star/my-tools","accent":"#65F2A4","symbol":"CHEF","image":"projects/nova-chef.svg"},
+  {"title":"Nova Convert","category":"File & Code Conversion · Web Tool","description":"A developer-focused converter project for transforming source formats and supporting code and file workflows.","preview":"https://github.com/hazomi204-star/-code-converter","source":"https://github.com/hazomi204-star/-code-converter","accent":"#FF6F91","symbol":"CONVERT","image":"projects/nova-convert.svg"}
 ]
