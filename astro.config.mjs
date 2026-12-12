@@ -7,6 +7,7 @@ import react from "@astrojs/react";
 export default defineConfig({
   site: "https://hazomi204-star.github.io",
   base: "/nova-agency-portfolio",
+  trailingSlash: "always",
   integrations: [tailwind(), react()],
   vite: {
     resolve: {
