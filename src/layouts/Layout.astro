@@ -1,26 +1,34 @@
 ---
 import SideNav from "@/components/SideNav.astro";
-interface Props { title: string; }
-const { title } = Astro.props;
+interface Props { title: string; description?: string; }
+const { title, description = "NOVA Digital Studio builds modern websites, online stores, and browser-based digital products." } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const canonical = `https://hazomi204-star.github.io/nova-agency-portfolio${Astro.url.pathname}`;
+const socialImage = "https://hazomi204-star.github.io/nova-agency-portfolio/og.image.png";
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <title>{title} | NOVA Digital Studio</title>
-    <meta name="description" content="NOVA استوديو رقمي يصمم ويطور مواقع ومنتجات وتجارب رقمية حديثة." />
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="google-site-verification" content="BQL0xmBTowyzgOX_yjnF2JFguboWl43SGBp-5Sh0wQ0" />
     <link rel="icon" type="image/svg+xml" href={`${base}nova-mark.svg`} />
-    <link rel="canonical" href="https://hazomi204-star.github.io/nova-agency-portfolio/" />
+    <link rel="canonical" href={canonical} />
     <link rel="preload" href={`${base}fonts/montserrat-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
-    <meta property="og:title" content="NOVA | Digital Studio" />
-    <meta property="og:description" content="NOVA digital studio portfolio featuring web products, creative tools, and modern commerce." />
-    <meta property="og:image" content="https://hazomi204-star.github.io/nova-agency-portfolio/og.image.png" />
-    <meta property="og:url" content="https://hazomi204-star.github.io/nova-agency-portfolio" />
+    <meta property="og:title" content={`${title} | NOVA Digital Studio`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NOVA Digital Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | NOVA Digital Studio`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org", "@type":"Organization", name:"NOVA Digital Studio", url:"https://hazomi204-star.github.io/nova-agency-portfolio/", logo:socialImage, description:"Independent digital studio building web experiences and digital products." })} />
   </head>
   <body class="bg-[--background]">
     <SideNav />
