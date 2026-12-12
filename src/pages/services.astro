@@ -8,7 +8,7 @@ const services = [
 ["04","تطوير واجهات وتجارب","واجهات حديثة، أنظمة تصميم، تحسين تجربة المستخدم وأداء الويب."]
 ];
 ---
-<Layout title="Services">
+<Layout title="Services" description="خدمات NOVA: تصميم وتطوير المواقع، المتاجر الإلكترونية، تطبيقات الويب، وتحسين تجربة المستخدم.">
 <main class="page-shell"><div class="page-top"><span class="eyebrow">WHAT WE DO / 02</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div><section class="hero"><p class="eyebrow">Digital craft, built with purpose</p><h1>خدمات رقمية<br/><em>من الفكرة إلى الإطلاق.</em></h1><p class="lead">حلول تقنية وإبداعية تناسب احتياجك، مع اهتمام بالتفاصيل والأداء وتجربة المستخدم.</p></section><section class="service-list">{services.map(([n,title,desc])=><article><span>{n}</span><div><h2>{title}</h2><p>{desc}</p></div><b>↗</b></article>)}</section><div class="bottom-call"><h2>ما الخدمة التي يحتاجها مشروعك؟</h2><a class="cta" href={`${base}contact/`}>أرسل تفاصيلك ↗</a></div></main>
 </Layout>
 <style>
