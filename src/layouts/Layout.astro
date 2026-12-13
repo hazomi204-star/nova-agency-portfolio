@@ -1,7 +1,7 @@
 ---
 import SideNav from "@/components/SideNav.astro";
 interface Props { title: string; description?: string; }
-const { title, description = "NOVA Digital Studio builds modern websites, online stores, and browser-based digital products." } = Astro.props;
+const { title, description = "NOVA builds practical software products for commerce, creators, and everyday digital work." } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = `https://hazomi204-star.github.io/nova-agency-portfolio${Astro.url.pathname}`;
 const socialImage = "https://hazomi204-star.github.io/nova-agency-portfolio/og.image.png";
@@ -10,7 +10,7 @@ const socialImage = "https://hazomi204-star.github.io/nova-agency-portfolio/og.i
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <title>{title} | NOVA Digital Studio</title>
+    <title>{title} | NOVA</title>
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -23,12 +23,12 @@ const socialImage = "https://hazomi204-star.github.io/nova-agency-portfolio/og.i
     <meta property="og:image" content={socialImage} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="NOVA Digital Studio" />
+    <meta property="og:site_name" content="NOVA" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title} | NOVA Digital Studio`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org", "@type":"Organization", name:"NOVA Digital Studio", url:"https://hazomi204-star.github.io/nova-agency-portfolio/", logo:socialImage, description:"Independent digital studio building web experiences and digital products." })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context":"https://schema.org", "@type":"Organization", name:"NOVA", url:"https://hazomi204-star.github.io/nova-agency-portfolio/", logo:`https://hazomi204-star.github.io/nova-agency-portfolio${base}nova-mark.svg`, description:"Independent software venture building practical products for commerce, creators, and developers." })} />
   </head>
   <body class="bg-[--background]">
     <SideNav />
