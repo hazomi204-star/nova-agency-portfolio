@@ -10,7 +10,7 @@ const emailJsKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || "";
   <div class="page-top"><span class="eyebrow">CONTACT / NOVA</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div>
   <section class="hero"><p class="eyebrow">Tell us what you are building</p><h1>ابدأ مشروعك<br/><em>من هنا.</em></h1><p class="lead">أرسل تفاصيل فكرتك أو استفسارك عبر النموذج. سنرد عليك مباشرة من خلال البريد الإلكتروني.</p></section>
   <section class="contact-card">
-    <form id="nova-contact-form" data-service={emailJsService} data-template={emailJsTemplate} data-public-key={emailJsKey}>
+    <form id="nova-contact-form" data-endpoint="https://nova-store-import-production.up.railway.app/api/nova-contact">
       <label>الاسم<input name="from_name" required minlength="2" placeholder="الاسم" /></label>
       <label>البريد الإلكتروني للرد<input name="reply_to" type="email" required placeholder="name@example.com" /></label>
       <label>الموضوع<input name="subject" required placeholder="موضوع الرسالة" /></label>
@@ -30,7 +30,7 @@ const button = document.querySelector("#send-btn") as HTMLButtonElement;
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   if ((form.elements.namedItem("website") as HTMLInputElement)?.value) return;
-  const service = form.dataset.service, template = form.dataset.template, publicKey = form.dataset.publicKey;
+  const endpoint = form.dataset.endpoint;
   button.disabled = true;
   button.textContent = "جارٍ الإرسال…";
   if (status) status.textContent = "";
