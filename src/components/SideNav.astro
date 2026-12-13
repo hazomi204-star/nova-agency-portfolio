@@ -2,23 +2,22 @@
 const base = import.meta.env.BASE_URL;
 const links = [
   { label: "الرئيسية", en: "Home", href: base, icon: "⌂" },
-  { label: "المشاريع", en: "Projects", href: `${base}projects/`, icon: "▣" },
-  { label: "من نحن", en: "About", href: `${base}about/`, icon: "✦" },
-  { label: "الخدمات", en: "Services", href: `${base}services/`, icon: "◇" },
-  { label: "آلية العمل", en: "Process", href: `${base}process/`, icon: "↗" },
+  { label: "المنتجات", en: "Products", href: `${base}projects/`, icon: "▣" },
+  { label: "الشركة", en: "Company", href: `${base}about/`, icon: "✦" },
+  { label: "خارطة التطوير", en: "Roadmap", href: `${base}process/`, icon: "↗" },
   { label: "تواصل معنا", en: "Contact", href: `${base}contact/`, icon: "✉" },
 ];
 ---
 <aside class="side-nav">
   <a class="brand" href={base} aria-label="NOVA Home">
     <img src={`${base}nova-mark.svg`} alt="NOVA logo" />
-    <span><strong>NOVA</strong><small>Digital Studio</small></span>
+    <span><strong>NOVA</strong><small>Software Products</small></span>
   </a>
   <div class="nav-label">استكشف NOVA <span>EXPLORE</span></div>
   <nav aria-label="Main navigation">
     {links.map((link) => <a href={link.href} class="nav-link" data-path={link.href}><span class="nav-icon">{link.icon}</span><span>{link.label}</span><small>{link.en}</small></a>)}
   </nav>
-  <div class="nav-bottom"><span class="online-dot"></span> Digital ideas. Real products.<p>© NOVA Studio</p></div>
+  <div class="nav-bottom"><span class="online-dot"></span> Independent software. Practical products.<p>© NOVA Software</p></div>
 </aside>
 <script>
   const current = window.location.pathname.replace(/\/$/, "") || "/";
