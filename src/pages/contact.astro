@@ -11,8 +11,8 @@ const emailJsKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || "";
   <section class="hero"><p class="eyebrow">Tell us what you are building</p><h1>ابدأ مشروعك<br/><em>من هنا.</em></h1><p class="lead">أرسل تفاصيل فكرتك أو استفسارك عبر النموذج. سنرد عليك مباشرة من خلال البريد الإلكتروني.</p></section>
   <section class="contact-card">
     <form id="nova-contact-form" data-endpoint="https://nova-store-import-production.up.railway.app/api/nova-contact">
-      <label>الاسم<input name="from_name" required minlength="2" placeholder="الاسم" /></label>
-      <label>البريد الإلكتروني للرد<input name="reply_to" type="email" required placeholder="name@example.com" /></label>
+      <label>الاسم<input name="name" required minlength="2" placeholder="الاسم" /></label>
+      <label>البريد الإلكتروني للرد<input name="email" type="email" required placeholder="name@example.com" /></label>
       <label>الموضوع<input name="subject" required placeholder="موضوع الرسالة" /></label>
       <label>الرسالة<textarea name="message" required minlength="10" rows="6" placeholder="اكتب رسالتك هنا"></textarea></label>
       <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
