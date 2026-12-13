@@ -2,10 +2,10 @@
 import Layout from "@/layouts/Layout.astro";
 const base = import.meta.env.BASE_URL;
 ---
-<Layout title="Contact NOVA" description="Send a project inquiry or question to NOVA Digital Studio using the secure contact form.">
+<Layout title="Contact NOVA" description="Contact the NOVA product team with product feedback, partnership inquiries, or general questions.">
 <main class="page-shell">
   <div class="page-top"><span class="eyebrow">CONTACT / NOVA</span><img src={`${base}nova-mark.svg`} alt="NOVA" /></div>
-  <section class="hero"><p class="eyebrow">Tell us what you are building</p><h1>ابدأ مشروعك<br/><em>من هنا.</em></h1><p class="lead">أرسل تفاصيل فكرتك أو استفسارك عبر النموذج. سنرد عليك مباشرة من خلال البريد الإلكتروني.</p></section>
+  <section class="hero"><p class="eyebrow">Product feedback and partnerships</p><h1>شاركنا رأيك<br/><em>وساعدنا على التطوير.</em></h1><p class="lead">أرسل ملاحظاتك حول منتجات NOVA أو استفسارك عن التعاون. سنراجع الرسالة ونرد عبر البريد الذي تدخله.</p></section>
   <section class="contact-card">
     <form id="nova-contact-form" data-endpoint="https://nova-store-import-production.up.railway.app/api/nova-contact">
       <label>الاسم<input name="name" required minlength="2" placeholder="الاسم" /></label>
@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL;
       <button type="submit" id="send-btn">إرسال الرسالة <span>↗</span></button>
       <p id="form-status" role="status" aria-live="polite"></p>
     </form>
-    <div class="contact-aside"><img src={`${base}nova-mark.svg`} alt="NOVA mark"/><p>PROJECT INQUIRIES</p><h2>Let's build<br/>something great.</h2><span>DESIGN · DEVELOPMENT · DIGITAL PRODUCTS</span></div>
+    <div class="contact-aside"><img src={`${base}nova-mark.svg`} alt="NOVA mark"/><p>PRODUCT FEEDBACK</p><h2>Help us make<br/>NOVA better.</h2><span>PRODUCTS · FEEDBACK · PARTNERSHIPS</span></div>
   </section>
 </main>
 </Layout>
